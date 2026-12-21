@@ -1,0 +1,10 @@
+# Don't accidentally commit the large archive
+*.zip
+*.7z
+*.rar
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

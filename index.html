@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download images.zip</title>
+  <meta name="description" content="Download the shared images.zip file." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+  </div>
+
+  <main class="shell">
+    <header class="top">
+      <p class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Shared file
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="title">
+      <div class="card-top">
+        <div class="file-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+            <path d="M2 10h20"/>
+          </svg>
+        </div>
+        <p class="file-kind">ZIP archive</p>
+        <h1 id="title" class="title"><span id="file-name" class="title-name">images.zip</span></h1>
+        <p class="subtitle">Your file is ready. Click below to download the full archive to your device.</p>
+      </div>
+
+      <div class="meta" aria-label="File details">
+        <div class="meta-item">
+          <span class="meta-label">File name</span>
+          <span class="meta-value" id="meta-name">images.zip</span>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-item">
+          <span class="meta-label">Size</span>
+          <span class="meta-value" id="meta-size">1.78 GB</span>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-item">
+          <span class="meta-label">Type</span>
+          <span class="meta-value">.zip</span>
+        </div>
+      </div>
+
+      <div class="action-area">
+        <a id="download-btn" class="download-btn" href="#" rel="noopener">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/>
+              <path d="m7 11 5 5 5-5"/>
+              <path d="M5 19h14"/>
+            </svg>
+          </span>
+          <span class="btn-text">Download file</span>
+        </a>
+        <p class="action-note" id="action-note">
+          <svg class="note-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+          <span id="action-note-text">This is a large file (1.78 GB). The download may take a while depending on your connection.</span>
+        </p>
+      </div>
+
+      <p class="status status-error" id="status-error" role="status" aria-live="polite" hidden></p>
+      <div class="setup-hint" id="setup-hint" hidden>
+        <p class="setup-hint-title">Setup needed</p>
+        <p class="setup-hint-text">The download link hasn&rsquo;t been added yet. Open <code>index.html</code> and set the <code>DOWNLOAD_URL</code> value to your file&rsquo;s share link (for example, a Google Drive direct link or a GitHub Release asset URL).</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Direct download page for <span id="foot-name">images.zip</span>.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // =========================================================
+      // SET YOUR DOWNLOAD LINK HERE (then push to GitHub)
+      // Example: "https://github.com/USER/REPO/releases/download/v1.0/images.zip"
+      // Example: "https://drive.google.com/uc?export=download&id=YOUR_FILE_ID"
+      // =========================================================
+      var DOWNLOAD_URL = "PASTE_YOUR_DOWNLOAD_LINK_HERE";
+
+      // Optional: change the displayed file name/size
+      var FILE_NAME = "images.zip";
+      var FILE_SIZE = "1.78 GB";
+
+      var params = new URLSearchParams(window.location.search);
+      var urlFromQuery = params.get('url');
+      var downloadUrl = (urlFromQuery || DOWNLOAD_URL || '').trim();
+
+      var nameEl = document.getElementById('file-name');
+      var metaNameEl = document.getElementById('meta-name');
+      var metaSizeEl = document.getElementById('meta-size');
+      var footNameEl = document.getElementById('foot-name');
+      var btn = document.getElementById('download-btn');
+      var noteText = document.getElementById('action-note-text');
+      var errorEl = document.getElementById('status-error');
+      var setupHint = document.getElementById('setup-hint');
+
+      nameEl.textContent = FILE_NAME;
+      metaNameEl.textContent = FILE_NAME;
+      metaSizeEl.textContent = FILE_SIZE;
+      footNameEl.textContent = FILE_NAME;
+      document.title = 'Download ' + FILE_NAME;
+
+      function isConfigured(url) {
+        if (!url) return false;
+        if (url === '#' ) return false;
+        if (url.indexOf('PASTE_YOUR_DOWNLOAD_LINK_HERE') !== -1) return false;
+        return /^https?:\/\//i.test(url);
+      }
+
+      if (isConfigured(downloadUrl)) {
+        btn.href = downloadUrl;
+        // For direct-download links, suggest download; for cross-origin it may be ignored (which is fine).
+        btn.setAttribute('download', FILE_NAME);
+        noteText.textContent = 'This is a large file (' + FILE_SIZE + '). The download may take a while depending on your connection.';
+      } else {
+        btn.href = '#';
+        btn.classList.add('is-disabled');
+        btn.setAttribute('aria-disabled', 'true');
+        btn.addEventListener('click', function (e) { e.preventDefault(); });
+        setupHint.hidden = false;
+        noteText.textContent = 'Add your file link in index.html to enable the download button.';
+      }
+    })();
+  </script>
+</body>
+</html>
